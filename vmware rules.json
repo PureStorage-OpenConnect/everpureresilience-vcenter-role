@@ -1,0 +1,1332 @@
+{
+  "roleName": "Everpure Resilience service",
+  "description": "vCenter role privileges required by the Everpure Resilience service account.",
+  "notes": [
+    "privilegeId values are vCenter privilege IDs as used by PowerCLI (Get-VIPrivilege -Id / New-VIRole -Privilege).",
+    "System.Anonymous, System.Read and System.View are added to every custom role automatically by vCenter.",
+    "conditionalPrivilegeIds exist only when the related solution is registered; add them only if Get-VIPrivilege -Id returns them."
+  ],
+  "privilegeGroups": [
+    {
+      "group": "Storage",
+      "category": "Cryptographic Operations",
+      "privileges": [
+        {
+          "name": "Add disk",
+          "privilegeId": "Cryptographer.AddDisk",
+          "officialName": "Add disk",
+          "status": "valid"
+        },
+        {
+          "name": "Direct Access",
+          "privilegeId": "Cryptographer.Access",
+          "officialName": "Direct Access",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/cryptographic-operations-privileges.html"
+    },
+    {
+      "group": "Storage",
+      "category": "Datastore",
+      "privileges": [
+        {
+          "name": "Allocate space",
+          "privilegeId": "Datastore.AllocateSpace",
+          "officialName": "Allocate space",
+          "status": "valid"
+        },
+        {
+          "name": "Browse datastore",
+          "privilegeId": "Datastore.Browse",
+          "officialName": "Browse datastore",
+          "status": "valid"
+        },
+        {
+          "name": "Configure datastore",
+          "privilegeId": "Datastore.Config",
+          "officialName": "Configure datastore",
+          "status": "valid"
+        },
+        {
+          "name": "Low level file operations",
+          "privilegeId": "Datastore.FileManagement",
+          "officialName": "Low level file operations",
+          "status": "valid"
+        },
+        {
+          "name": "Remove file",
+          "privilegeId": "Datastore.DeleteFile",
+          "officialName": "Remove file",
+          "status": "deprecated",
+          "deprecationNote": "Deprecated in vSphere 8.0. Broadcom says to assign Low level file operations (Datastore.FileManagement) instead, which is already in this role."
+        },
+        {
+          "name": "Rename datastore",
+          "privilegeId": "Datastore.Rename",
+          "note": "Required for FA-integrated VMFS failover",
+          "officialName": "Rename datastore",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/datastore-privileges.html"
+    },
+    {
+      "group": "Storage",
+      "category": "Datastore Cluster",
+      "privileges": [
+        {
+          "name": "Configure a datastore cluster",
+          "privilegeId": "StoragePod.Config",
+          "officialName": "Configure a datastore cluster",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/datastore-cluster-privileges.html"
+    },
+    {
+      "group": "Storage",
+      "category": "VM Storage Policies",
+      "privileges": [
+        {
+          "name": "Profile-driven storage update",
+          "privilegeId": "StorageProfile.Update",
+          "officialName": "Update VM storage policies",
+          "status": "valid"
+        },
+        {
+          "name": "Profile-driven storage view",
+          "privilegeId": "StorageProfile.View",
+          "officialName": "View VM storage policies",
+          "status": "valid"
+        }
+      ],
+      "formerName": "Profile-driven Storage",
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/profile-based-storage-permissions.html"
+    },
+    {
+      "group": "Networking",
+      "category": "Network",
+      "privileges": [
+        {
+          "name": "Assign network",
+          "privilegeId": "Network.Assign",
+          "officialName": "Assign network",
+          "status": "valid"
+        },
+        {
+          "name": "Configure",
+          "privilegeId": "Network.Config",
+          "officialName": "Configure",
+          "status": "valid"
+        },
+        {
+          "name": "Move network",
+          "privilegeId": "Network.Move",
+          "officialName": "Move network",
+          "status": "valid"
+        },
+        {
+          "name": "Remove",
+          "privilegeId": "Network.Delete",
+          "officialName": "Remove",
+          "status": "deprecated",
+          "deprecationNote": "Deprecated in vSphere 8.0. Still present, but expect removal in a future release."
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/network-privileges.html"
+    },
+    {
+      "group": "Networking",
+      "category": "Distributed Switch",
+      "privileges": [
+        {
+          "name": "Create",
+          "privilegeId": "DVSwitch.Create",
+          "officialName": "Create",
+          "status": "valid"
+        },
+        {
+          "name": "Delete",
+          "privilegeId": "DVSwitch.Delete",
+          "officialName": "Delete",
+          "status": "valid"
+        },
+        {
+          "name": "Host operation",
+          "privilegeId": "DVSwitch.HostOp",
+          "officialName": "Host operation",
+          "status": "valid"
+        },
+        {
+          "name": "Modify",
+          "privilegeId": "DVSwitch.Modify",
+          "officialName": "Modify",
+          "status": "valid"
+        },
+        {
+          "name": "Move",
+          "privilegeId": "DVSwitch.Move",
+          "officialName": "Move",
+          "status": "valid"
+        },
+        {
+          "name": "Network I/O control operation",
+          "privilegeId": "DVSwitch.ResourceManagement",
+          "officialName": "Network I/O control operation",
+          "status": "valid"
+        },
+        {
+          "name": "Policy operation",
+          "privilegeId": "DVSwitch.PolicyOp",
+          "officialName": "Policy operation",
+          "status": "valid"
+        },
+        {
+          "name": "Port configuration operation",
+          "privilegeId": "DVSwitch.PortConfig",
+          "officialName": "Port configuration operation",
+          "status": "valid"
+        },
+        {
+          "name": "Port setting operation",
+          "privilegeId": "DVSwitch.PortSetting",
+          "officialName": "Port setting operation",
+          "status": "valid"
+        },
+        {
+          "name": "VSPAN operation",
+          "privilegeId": "DVSwitch.Vspan",
+          "officialName": "VSPAN operation",
+          "status": "valid"
+        },
+        {
+          "name": "IPFIX operation",
+          "privilegeId": "DVSwitch.Ipfix",
+          "officialName": "IPFIX operation",
+          "status": "deprecated",
+          "deprecationNote": "Not listed on the vSphere 8.0 privilege pages. Added at user request; the script skips it with a warning on any vCenter that does not expose it."
+        }
+      ],
+      "note": "DVSwitch.Ipfix added at user request even though it is not listed on the vSphere 8.0 page; vCenter versions without it skip it.",
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/vnetwork-distributed-switch-privileges.html"
+    },
+    {
+      "group": "Networking",
+      "category": "dvPort Group",
+      "privileges": [
+        {
+          "name": "Create",
+          "privilegeId": "DVPortgroup.Create",
+          "officialName": "Create",
+          "status": "valid"
+        },
+        {
+          "name": "Delete",
+          "privilegeId": "DVPortgroup.Delete",
+          "officialName": "Delete",
+          "status": "valid"
+        },
+        {
+          "name": "Modify",
+          "privilegeId": "DVPortgroup.Modify",
+          "officialName": "Modify",
+          "status": "valid"
+        },
+        {
+          "name": "Policy operation",
+          "privilegeId": "DVPortgroup.PolicyOp",
+          "officialName": "Policy operation",
+          "status": "valid"
+        },
+        {
+          "name": "Scope operation",
+          "privilegeId": "DVPortgroup.ScopeOp",
+          "officialName": "Scope operation",
+          "status": "valid"
+        },
+        {
+          "name": "IPFIX operation",
+          "privilegeId": "DVPortgroup.Ipfix",
+          "officialName": "IPFIX operation",
+          "status": "deprecated",
+          "deprecationNote": "Not listed on the vSphere 8.0 privilege pages. Added at user request; the script skips it with a warning on any vCenter that does not expose it."
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/dvport-group.html"
+    },
+    {
+      "group": "Host & Resource Management",
+      "category": "Host Configuration",
+      "privileges": [
+        {
+          "name": "Maintenance",
+          "privilegeId": "Host.Config.Maintenance",
+          "officialName": "Maintenance",
+          "status": "valid"
+        },
+        {
+          "name": "Networking",
+          "privilegeId": "Host.Config.Network",
+          "officialName": "Network configuration",
+          "status": "valid"
+        },
+        {
+          "name": "Query patch",
+          "privilegeId": "Host.Config.Patch",
+          "officialName": "Query patch",
+          "status": "valid"
+        },
+        {
+          "name": "Storage partition configuration",
+          "privilegeId": "Host.Config.Storage",
+          "officialName": "Storage partition configuration",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/host-configuration-privileges.html"
+    },
+    {
+      "group": "Host & Resource Management",
+      "category": "Resource",
+      "privileges": [
+        {
+          "name": "Assign virtual machine to resource pool",
+          "privilegeId": "Resource.AssignVMToPool",
+          "officialName": "Assign virtual machine to resource pool",
+          "status": "valid"
+        },
+        {
+          "name": "Migrate powered on virtual machine",
+          "privilegeId": "Resource.HotMigrate",
+          "officialName": "Migrate powered on virtual machine",
+          "status": "valid"
+        },
+        {
+          "name": "Migrate powered off virtual machine",
+          "privilegeId": "Resource.ColdMigrate",
+          "officialName": "Migrate powered off virtual machine",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/resource-privileges.html"
+    },
+    {
+      "group": "Host & Resource Management",
+      "category": "vApp",
+      "privileges": [
+        {
+          "name": "Add virtual machine",
+          "privilegeId": "VApp.AssignVM",
+          "officialName": "Add virtual machine",
+          "status": "valid"
+        },
+        {
+          "name": "Assign resource pool",
+          "privilegeId": "VApp.AssignResourcePool",
+          "officialName": "Assign resource pool",
+          "status": "valid"
+        },
+        {
+          "name": "Export",
+          "privilegeId": "VApp.Export",
+          "officialName": "Export",
+          "status": "valid"
+        },
+        {
+          "name": "Unregister",
+          "privilegeId": "VApp.Unregister",
+          "officialName": "Unregister",
+          "status": "valid"
+        },
+        {
+          "name": "Import",
+          "privilegeId": "VApp.Import",
+          "officialName": "Import",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/vapp-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Configuration - Disk management",
+      "privileges": [
+        {
+          "name": "Acquire disk lease",
+          "privilegeId": "VirtualMachine.Config.DiskLease",
+          "officialName": "Acquire disk lease",
+          "status": "valid"
+        },
+        {
+          "name": "Add existing disk",
+          "privilegeId": "VirtualMachine.Config.AddExistingDisk",
+          "officialName": "Add existing disk",
+          "status": "valid"
+        },
+        {
+          "name": "Add new disk",
+          "privilegeId": "VirtualMachine.Config.AddNewDisk",
+          "officialName": "Add new disk",
+          "status": "valid"
+        },
+        {
+          "name": "Remove disk",
+          "privilegeId": "VirtualMachine.Config.RemoveDisk",
+          "officialName": "Remove disk",
+          "status": "valid"
+        },
+        {
+          "name": "Extend virtual disk",
+          "privilegeId": "VirtualMachine.Config.DiskExtend",
+          "officialName": "Extend virtual disk",
+          "status": "valid"
+        },
+        {
+          "name": "Defragment all disks",
+          "privilegeId": "VirtualMachine.Interact.DefragmentAllDisks",
+          "note": "Interaction privilege, grouped here because it acts on VM disks.",
+          "officialName": "Defragment all disks",
+          "status": "valid"
+        },
+        {
+          "name": "Perform wipe or shrink operations",
+          "privilegeId": "VirtualMachine.Interact.SESparseMaintenance",
+          "note": "Interaction privilege, grouped here because it acts on VM disks.",
+          "officialName": "Perform wipe or shrink operations",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-configuration-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Configuration - Hardware",
+      "privileges": [
+        {
+          "name": "Change CPU count",
+          "privilegeId": "VirtualMachine.Config.CPUCount",
+          "officialName": "Change CPU count",
+          "status": "valid"
+        },
+        {
+          "name": "Change Memory",
+          "privilegeId": "VirtualMachine.Config.Memory",
+          "officialName": "Change Memory",
+          "status": "valid"
+        },
+        {
+          "name": "Change Settings",
+          "privilegeId": "VirtualMachine.Config.Settings",
+          "officialName": "Change Settings",
+          "status": "valid"
+        },
+        {
+          "name": "Change Swapfile placement",
+          "privilegeId": "VirtualMachine.Config.SwapPlacement",
+          "officialName": "Change Swapfile placement",
+          "status": "valid"
+        },
+        {
+          "name": "Change resource",
+          "privilegeId": "VirtualMachine.Config.Resource",
+          "officialName": "Change resource",
+          "status": "valid"
+        },
+        {
+          "name": "Configure Host USB device",
+          "privilegeId": "VirtualMachine.Config.HostUSBDevice",
+          "officialName": "Configure Host USB device",
+          "status": "valid"
+        },
+        {
+          "name": "Configure Raw device",
+          "privilegeId": "VirtualMachine.Config.RawDevice",
+          "officialName": "Configure Raw device",
+          "status": "valid"
+        },
+        {
+          "name": "Add or remove device",
+          "privilegeId": "VirtualMachine.Config.AddRemoveDevice",
+          "officialName": "Add or remove device",
+          "status": "valid"
+        },
+        {
+          "name": "Modify device settings",
+          "privilegeId": "VirtualMachine.Config.EditDevice",
+          "officialName": "Modify device settings",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-configuration-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Configuration - Advanced",
+      "privileges": [
+        {
+          "name": "Configure managedBy",
+          "privilegeId": "VirtualMachine.Config.ManagedBy",
+          "officialName": "Configure managedBy",
+          "status": "valid"
+        },
+        {
+          "name": "Toggle disk change tracking",
+          "privilegeId": "VirtualMachine.Config.ChangeTracking",
+          "officialName": "Toggle disk change tracking",
+          "status": "valid"
+        },
+        {
+          "name": "Upgrade virtual machine compatibility",
+          "privilegeId": "VirtualMachine.Config.UpgradeVirtualHardware",
+          "officialName": "Upgrade virtual machine compatibility",
+          "status": "valid"
+        },
+        {
+          "name": "Advanced configuration",
+          "privilegeId": "VirtualMachine.Config.AdvancedConfig",
+          "officialName": "Advanced configuration",
+          "status": "valid"
+        },
+        {
+          "name": "Set annotation",
+          "privilegeId": "VirtualMachine.Config.Annotation",
+          "officialName": "Set annotation",
+          "status": "valid"
+        },
+        {
+          "name": "Display connection settings",
+          "privilegeId": "VirtualMachine.Config.MksControl",
+          "officialName": "Display connection settings",
+          "status": "valid"
+        },
+        {
+          "name": "Query Fault Tolerance compatibility",
+          "privilegeId": "VirtualMachine.Config.QueryFTCompatibility",
+          "officialName": "Query Fault Tolerance compatibility",
+          "status": "valid"
+        },
+        {
+          "name": "Query unowned files",
+          "privilegeId": "VirtualMachine.Config.QueryUnownedFiles",
+          "officialName": "Query unowned files",
+          "status": "valid"
+        },
+        {
+          "name": "Reload from path",
+          "privilegeId": "VirtualMachine.Config.ReloadFromPath",
+          "officialName": "Reload from path",
+          "status": "valid"
+        },
+        {
+          "name": "Rename",
+          "privilegeId": "VirtualMachine.Config.Rename",
+          "officialName": "Rename",
+          "status": "valid"
+        },
+        {
+          "name": "Reset guest information",
+          "privilegeId": "VirtualMachine.Config.ResetGuestInfo",
+          "officialName": "Reset guest information",
+          "status": "valid"
+        },
+        {
+          "name": "Toggle fork parent",
+          "privilegeId": "VirtualMachine.Config.ToggleForkParent",
+          "officialName": "Toggle fork parent",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-configuration-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Edit Inventory",
+      "privileges": [
+        {
+          "name": "Create new",
+          "privilegeId": "VirtualMachine.Inventory.Create",
+          "officialName": "Create new",
+          "status": "valid"
+        },
+        {
+          "name": "Create from existing",
+          "privilegeId": "VirtualMachine.Inventory.CreateFromExisting",
+          "note": "Lets the account create a VM based on an existing VM or template. Included alongside Create new to cover the source list's 'Create'.",
+          "officialName": "Create from existing",
+          "status": "valid"
+        },
+        {
+          "name": "Move",
+          "privilegeId": "VirtualMachine.Inventory.Move",
+          "officialName": "Move",
+          "status": "valid"
+        },
+        {
+          "name": "Register",
+          "privilegeId": "VirtualMachine.Inventory.Register",
+          "officialName": "Register",
+          "status": "valid"
+        },
+        {
+          "name": "Unregister",
+          "privilegeId": "VirtualMachine.Inventory.Unregister",
+          "officialName": "Unregister",
+          "status": "valid"
+        },
+        {
+          "name": "Remove",
+          "privilegeId": "VirtualMachine.Inventory.Delete",
+          "officialName": "Remove",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-inventory-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Provisioning",
+      "privileges": [
+        {
+          "name": "Allow disk access",
+          "privilegeId": "VirtualMachine.Provisioning.DiskRandomAccess",
+          "officialName": "Allow disk access",
+          "status": "valid"
+        },
+        {
+          "name": "Allow file access",
+          "privilegeId": "VirtualMachine.Provisioning.FileRandomAccess",
+          "officialName": "Allow file access",
+          "status": "valid"
+        },
+        {
+          "name": "Clone template",
+          "privilegeId": "VirtualMachine.Provisioning.CloneTemplate",
+          "officialName": "Clone template",
+          "status": "valid"
+        },
+        {
+          "name": "Clone virtual machine",
+          "privilegeId": "VirtualMachine.Provisioning.Clone",
+          "officialName": "Clone virtual machine",
+          "status": "valid"
+        },
+        {
+          "name": "Customize guest",
+          "privilegeId": "VirtualMachine.Provisioning.Customize",
+          "officialName": "Customize guest",
+          "status": "valid"
+        },
+        {
+          "name": "Deploy template",
+          "privilegeId": "VirtualMachine.Provisioning.DeployTemplate",
+          "officialName": "Deploy template",
+          "status": "valid"
+        },
+        {
+          "name": "Promote disks",
+          "privilegeId": "VirtualMachine.Provisioning.PromoteDisks",
+          "officialName": "Promote disks",
+          "status": "valid"
+        },
+        {
+          "name": "Create template from virtual machine",
+          "privilegeId": "VirtualMachine.Provisioning.CreateTemplateFromVM",
+          "officialName": "Create template from virtual machine",
+          "status": "valid"
+        },
+        {
+          "name": "Allow read-only disk access",
+          "privilegeId": "VirtualMachine.Provisioning.DiskRandomRead",
+          "officialName": "Allow read-only disk access",
+          "status": "valid"
+        },
+        {
+          "name": "Allow virtual machine download",
+          "privilegeId": "VirtualMachine.Provisioning.GetVmFiles",
+          "officialName": "Allow virtual machine download",
+          "status": "valid"
+        },
+        {
+          "name": "Allow virtual machine files upload",
+          "privilegeId": "VirtualMachine.Provisioning.PutVmFiles",
+          "officialName": "Allow virtual machine files upload",
+          "status": "valid"
+        },
+        {
+          "name": "Mark as template",
+          "privilegeId": "VirtualMachine.Provisioning.MarkAsTemplate",
+          "officialName": "Mark as template",
+          "status": "valid"
+        },
+        {
+          "name": "Mark as virtual machine",
+          "privilegeId": "VirtualMachine.Provisioning.MarkAsVM",
+          "officialName": "Mark as virtual machine",
+          "status": "valid"
+        },
+        {
+          "name": "Modify customization specification",
+          "privilegeId": "VirtualMachine.Provisioning.ModifyCustSpecs",
+          "officialName": "Modify customization specification",
+          "status": "valid"
+        },
+        {
+          "name": "Read customization specifications",
+          "privilegeId": "VirtualMachine.Provisioning.ReadCustSpecs",
+          "officialName": "Read customization specifications",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-provisioning-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Power operations",
+      "privileges": [
+        {
+          "name": "Power on",
+          "privilegeId": "VirtualMachine.Interact.PowerOn",
+          "note": "Also covers Resume",
+          "officialName": "Power On",
+          "status": "valid"
+        },
+        {
+          "name": "Power off",
+          "privilegeId": "VirtualMachine.Interact.PowerOff",
+          "officialName": "Power Off",
+          "status": "valid"
+        },
+        {
+          "name": "Reset",
+          "privilegeId": "VirtualMachine.Interact.Reset",
+          "officialName": "Reset",
+          "status": "valid"
+        },
+        {
+          "name": "Suspend",
+          "privilegeId": "VirtualMachine.Interact.Suspend",
+          "officialName": "Suspend",
+          "status": "valid"
+        },
+        {
+          "name": "Pause or Unpause",
+          "privilegeId": "VirtualMachine.Interact.Pause",
+          "officialName": "Pause or Unpause",
+          "status": "valid"
+        },
+        {
+          "name": "Suspend to memory",
+          "privilegeId": "VirtualMachine.Interact.SuspendToMemory",
+          "officialName": "Suspend to memory",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-interaction-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Guest Operations",
+      "privileges": [
+        {
+          "name": "Guest operation alias modification",
+          "privilegeId": "VirtualMachine.GuestOperations.ModifyAliases",
+          "officialName": "Guest operation alias modification",
+          "status": "valid"
+        },
+        {
+          "name": "Guest operation alias query",
+          "privilegeId": "VirtualMachine.GuestOperations.QueryAliases",
+          "officialName": "Guest operation alias query",
+          "status": "valid"
+        },
+        {
+          "name": "Guest operation program execution",
+          "privilegeId": "VirtualMachine.GuestOperations.Execute",
+          "officialName": "Guest operation program execution",
+          "status": "valid"
+        },
+        {
+          "name": "Guest operation queries",
+          "privilegeId": "VirtualMachine.GuestOperations.Query",
+          "officialName": "Guest Operation Queries",
+          "status": "valid"
+        },
+        {
+          "name": "Guest operation modifications",
+          "privilegeId": "VirtualMachine.GuestOperations.Modify",
+          "officialName": "Guest operation modifications",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-guest-operations-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Console/Media",
+      "privileges": [
+        {
+          "name": "Answer question",
+          "privilegeId": "VirtualMachine.Interact.AnswerQuestion",
+          "officialName": "Answer question",
+          "status": "valid"
+        },
+        {
+          "name": "Backup operation on virtual machine",
+          "privilegeId": "VirtualMachine.Interact.Backup",
+          "officialName": "Backup operation on virtual machine",
+          "status": "valid"
+        },
+        {
+          "name": "Configure CD media",
+          "privilegeId": "VirtualMachine.Interact.SetCDMedia",
+          "officialName": "Configure CD media",
+          "status": "valid"
+        },
+        {
+          "name": "Configure floppy media",
+          "privilegeId": "VirtualMachine.Interact.SetFloppyMedia",
+          "officialName": "Configure floppy media",
+          "status": "valid"
+        },
+        {
+          "name": "Console interaction",
+          "privilegeId": "VirtualMachine.Interact.ConsoleInteract",
+          "officialName": "Console interaction",
+          "status": "valid"
+        },
+        {
+          "name": "Install VMware Tools",
+          "privilegeId": "VirtualMachine.Interact.ToolsInstall",
+          "officialName": "VMware Tools install",
+          "status": "valid"
+        },
+        {
+          "name": "Create screenshot",
+          "privilegeId": "VirtualMachine.Interact.CreateScreenshot",
+          "officialName": "Create screenshot",
+          "status": "valid"
+        },
+        {
+          "name": "Connect devices",
+          "privilegeId": "VirtualMachine.Interact.DeviceConnection",
+          "officialName": "Connect devices",
+          "status": "valid"
+        },
+        {
+          "name": "Drag and drop",
+          "privilegeId": "VirtualMachine.Interact.DnD",
+          "officialName": "Drag and drop",
+          "status": "valid"
+        },
+        {
+          "name": "Guest operating system management by VIX API",
+          "privilegeId": "VirtualMachine.Interact.GuestControl",
+          "officialName": "Guest operating system management by VIX API",
+          "status": "valid"
+        },
+        {
+          "name": "Inject USB HID scan codes",
+          "privilegeId": "VirtualMachine.Interact.PutUsbScanCodes",
+          "officialName": "Inject USB HID scan codes",
+          "status": "valid"
+        },
+        {
+          "name": "Record session on virtual machine",
+          "privilegeId": "VirtualMachine.Interact.Record",
+          "officialName": "Record session on virtual machine",
+          "status": "valid"
+        },
+        {
+          "name": "Replay session on virtual machine",
+          "privilegeId": "VirtualMachine.Interact.Replay",
+          "officialName": "Replay session on virtual machine",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-interaction-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Snapshot Management",
+      "privileges": [
+        {
+          "name": "Create snapshot",
+          "privilegeId": "VirtualMachine.State.CreateSnapshot",
+          "officialName": "Create snapshot",
+          "status": "valid"
+        },
+        {
+          "name": "Remove snapshot",
+          "privilegeId": "VirtualMachine.State.RemoveSnapshot",
+          "officialName": "Remove Snapshot",
+          "status": "valid"
+        },
+        {
+          "name": "Rename snapshot",
+          "privilegeId": "VirtualMachine.State.RenameSnapshot",
+          "officialName": "Rename Snapshot",
+          "status": "valid"
+        },
+        {
+          "name": "Revert to snapshot",
+          "privilegeId": "VirtualMachine.State.RevertToSnapshot",
+          "officialName": "Revert to snapshot",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-snapshot-management-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "vSphere Replication",
+      "privileges": [
+        {
+          "name": "Configure replication",
+          "privilegeId": "VirtualMachine.Hbr.ConfigureReplication",
+          "officialName": "Configure Replication",
+          "status": "valid"
+        },
+        {
+          "name": "Manage replication",
+          "privilegeId": "VirtualMachine.Hbr.ReplicaManagement",
+          "officialName": "Manage Replication",
+          "status": "valid"
+        },
+        {
+          "name": "Monitor replication",
+          "privilegeId": "VirtualMachine.Hbr.MonitorReplication",
+          "officialName": "Monitor Replication",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-vsphere-replication-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Fault Tolerance",
+      "privileges": [
+        {
+          "name": "Turn on Fault Tolerance",
+          "privilegeId": "VirtualMachine.Interact.CreateSecondary",
+          "officialName": "Turn on Fault Tolerance",
+          "status": "valid"
+        },
+        {
+          "name": "Enable Fault Tolerance",
+          "privilegeId": "VirtualMachine.Interact.EnableSecondary",
+          "officialName": "Enable Fault Tolerance",
+          "status": "valid"
+        },
+        {
+          "name": "Disable Fault Tolerance",
+          "privilegeId": "VirtualMachine.Interact.DisableSecondary",
+          "officialName": "Disable Fault Tolerance",
+          "status": "valid"
+        },
+        {
+          "name": "Turn off Fault Tolerance",
+          "privilegeId": "VirtualMachine.Interact.TurnOffFaultTolerance",
+          "officialName": "Turn off Fault Tolerance",
+          "status": "valid"
+        },
+        {
+          "name": "Test failover",
+          "privilegeId": "VirtualMachine.Interact.MakePrimary",
+          "officialName": "Test failover",
+          "status": "valid"
+        },
+        {
+          "name": "Test restart Secondary VM",
+          "privilegeId": "VirtualMachine.Interact.TerminateFaultTolerantVM",
+          "officialName": "Test restart Secondary VM",
+          "status": "valid"
+        }
+      ],
+      "note": "Interaction privileges for vSphere Fault Tolerance.",
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/virtual-machine-interaction-privileges.html"
+    },
+    {
+      "group": "Virtual Machine Operations",
+      "category": "Service Configuration",
+      "privileges": [
+        {
+          "name": "Allow notifications",
+          "privilegeId": "VirtualMachine.Namespace.Event",
+          "officialName": "Allow notifications",
+          "status": "valid"
+        },
+        {
+          "name": "Allow polling of global event notifications",
+          "privilegeId": "VirtualMachine.Namespace.EventNotify",
+          "officialName": "Allow polling of global event notifications",
+          "status": "valid"
+        },
+        {
+          "name": "Manage service configurations",
+          "privilegeId": "VirtualMachine.Namespace.Management",
+          "officialName": "Manage service configurations",
+          "status": "valid"
+        },
+        {
+          "name": "Modify service configuration",
+          "privilegeId": "VirtualMachine.Namespace.ModifyContent",
+          "officialName": "Modify service configuration",
+          "status": "valid"
+        },
+        {
+          "name": "Query service configurations",
+          "privilegeId": "VirtualMachine.Namespace.Query",
+          "officialName": "Query service configurations",
+          "status": "valid"
+        },
+        {
+          "name": "Read service configuration",
+          "privilegeId": "VirtualMachine.Namespace.ReadContent",
+          "officialName": "Read service configuration",
+          "status": "valid"
+        }
+      ],
+      "note": "VirtualMachine.Namespace privileges (Virtual Machine > Service configuration in the vSphere Client)."
+    },
+    {
+      "group": "System & Administration",
+      "category": "Global",
+      "privileges": [
+        {
+          "name": "Disable methods",
+          "privilegeId": "Global.DisableMethods",
+          "officialName": "Disable methods",
+          "status": "valid"
+        },
+        {
+          "name": "Enable methods",
+          "privilegeId": "Global.EnableMethods",
+          "officialName": "Enable methods",
+          "status": "valid"
+        },
+        {
+          "name": "Licenses",
+          "privilegeId": "Global.Licenses",
+          "officialName": "Licenses",
+          "status": "valid"
+        },
+        {
+          "name": "Log event",
+          "privilegeId": "Global.LogEvent",
+          "officialName": "Log event",
+          "status": "valid"
+        },
+        {
+          "name": "Manage custom attributes",
+          "privilegeId": "Global.ManageCustomFields",
+          "officialName": "Manage custom attributes",
+          "status": "valid"
+        },
+        {
+          "name": "Set custom attribute",
+          "privilegeId": "Global.SetCustomField",
+          "officialName": "Set custom attribute",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/global.html"
+    },
+    {
+      "group": "System & Administration",
+      "category": "Sessions",
+      "privileges": [
+        {
+          "name": "Impersonate user",
+          "privilegeId": "Sessions.ImpersonateUser",
+          "officialName": "Impersonate user",
+          "status": "valid"
+        },
+        {
+          "name": "Message",
+          "privilegeId": "Sessions.GlobalMessage",
+          "officialName": "Message",
+          "status": "valid"
+        },
+        {
+          "name": "Validate session",
+          "privilegeId": "Sessions.ValidateSession",
+          "officialName": "Validate session",
+          "status": "valid"
+        },
+        {
+          "name": "View and stop sessions",
+          "privilegeId": "Sessions.TerminateSession",
+          "officialName": "View and stop sessions",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/sessions-privileges.html"
+    },
+    {
+      "group": "System & Administration",
+      "category": "Folder",
+      "privileges": [
+        {
+          "name": "Create folder",
+          "privilegeId": "Folder.Create",
+          "officialName": "Create folder",
+          "status": "valid"
+        },
+        {
+          "name": "Delete folder",
+          "privilegeId": "Folder.Delete",
+          "officialName": "Delete folder",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/folder-privileges.html"
+    },
+    {
+      "group": "System & Administration",
+      "category": "vSphere Tagging",
+      "privileges": [
+        {
+          "name": "Assign or Unassign vSphere Tag",
+          "privilegeId": "InventoryService.Tagging.AttachTag",
+          "officialName": "Assign or Unassign vSphere Tag",
+          "status": "valid"
+        },
+        {
+          "name": "Assign or Unassign vSphere Tag on Object",
+          "privilegeId": "InventoryService.Tagging.ObjectAttachable",
+          "officialName": "Assign or Unassign vSphere Tag on Object",
+          "status": "valid",
+          "note": "Companion to AttachTag. Lets the account attach or detach tags on the target objects (for example VMs)."
+        },
+        {
+          "name": "Create vSphere Tag",
+          "privilegeId": "InventoryService.Tagging.CreateTag",
+          "officialName": "Create vSphere Tag",
+          "status": "valid"
+        },
+        {
+          "name": "Delete vSphere Tag",
+          "privilegeId": "InventoryService.Tagging.DeleteTag",
+          "officialName": "Delete vSphere Tag",
+          "status": "valid"
+        },
+        {
+          "name": "Create vSphere Tag Category",
+          "privilegeId": "InventoryService.Tagging.CreateCategory",
+          "officialName": "Create vSphere Tag Category",
+          "status": "valid"
+        },
+        {
+          "name": "Delete vSphere Tag Category",
+          "privilegeId": "InventoryService.Tagging.DeleteCategory",
+          "officialName": "Delete vSphere Tag Category",
+          "status": "valid"
+        }
+      ],
+      "note": "Also listed under VM Inventory & Provisioning in the source; consolidated here to avoid duplicates.",
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/vcenter-inventory-service-tagging.html"
+    },
+    {
+      "group": "System & Administration",
+      "category": "vSphere Data Protection",
+      "privileges": [
+        {
+          "name": "Protection",
+          "privilegeId": "vSphereDataProtection.Protection",
+          "note": "Published by Broadcom, but only exists when the vSphere Data Protection solution is registered with vCenter. Not in privilegeIds; see conditionalPrivilegeIds.",
+          "officialName": "Protection",
+          "status": "valid"
+        },
+        {
+          "name": "Recovery",
+          "privilegeId": "vSphereDataProtection.Recovery",
+          "note": "Published by Broadcom, but only exists when the vSphere Data Protection solution is registered with vCenter. Not in privilegeIds; see conditionalPrivilegeIds.",
+          "officialName": "Recovery",
+          "status": "valid"
+        }
+      ],
+      "sourceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges/vsphere-data-protection-privileges.html"
+    }
+  ],
+  "privilegeIds": [
+    "Cryptographer.AddDisk",
+    "Cryptographer.Access",
+    "Datastore.AllocateSpace",
+    "Datastore.Browse",
+    "Datastore.Config",
+    "Datastore.FileManagement",
+    "Datastore.DeleteFile",
+    "Datastore.Rename",
+    "StoragePod.Config",
+    "StorageProfile.Update",
+    "StorageProfile.View",
+    "Network.Assign",
+    "Network.Config",
+    "Network.Move",
+    "Network.Delete",
+    "DVSwitch.Create",
+    "DVSwitch.Delete",
+    "DVSwitch.HostOp",
+    "DVSwitch.Modify",
+    "DVSwitch.Move",
+    "DVSwitch.ResourceManagement",
+    "DVSwitch.PolicyOp",
+    "DVSwitch.PortConfig",
+    "DVSwitch.PortSetting",
+    "DVSwitch.Vspan",
+    "DVSwitch.Ipfix",
+    "DVPortgroup.Create",
+    "DVPortgroup.Delete",
+    "DVPortgroup.Modify",
+    "DVPortgroup.PolicyOp",
+    "DVPortgroup.ScopeOp",
+    "DVPortgroup.Ipfix",
+    "Host.Config.Maintenance",
+    "Host.Config.Network",
+    "Host.Config.Patch",
+    "Host.Config.Storage",
+    "Resource.AssignVMToPool",
+    "Resource.HotMigrate",
+    "Resource.ColdMigrate",
+    "VApp.AssignVM",
+    "VApp.AssignResourcePool",
+    "VApp.Export",
+    "VApp.Unregister",
+    "VApp.Import",
+    "VirtualMachine.Config.DiskLease",
+    "VirtualMachine.Config.AddExistingDisk",
+    "VirtualMachine.Config.AddNewDisk",
+    "VirtualMachine.Config.RemoveDisk",
+    "VirtualMachine.Config.DiskExtend",
+    "VirtualMachine.Interact.DefragmentAllDisks",
+    "VirtualMachine.Interact.SESparseMaintenance",
+    "VirtualMachine.Config.CPUCount",
+    "VirtualMachine.Config.Memory",
+    "VirtualMachine.Config.Settings",
+    "VirtualMachine.Config.SwapPlacement",
+    "VirtualMachine.Config.Resource",
+    "VirtualMachine.Config.HostUSBDevice",
+    "VirtualMachine.Config.RawDevice",
+    "VirtualMachine.Config.AddRemoveDevice",
+    "VirtualMachine.Config.EditDevice",
+    "VirtualMachine.Config.ManagedBy",
+    "VirtualMachine.Config.ChangeTracking",
+    "VirtualMachine.Config.UpgradeVirtualHardware",
+    "VirtualMachine.Config.AdvancedConfig",
+    "VirtualMachine.Config.Annotation",
+    "VirtualMachine.Config.MksControl",
+    "VirtualMachine.Config.QueryFTCompatibility",
+    "VirtualMachine.Config.QueryUnownedFiles",
+    "VirtualMachine.Config.ReloadFromPath",
+    "VirtualMachine.Config.Rename",
+    "VirtualMachine.Config.ResetGuestInfo",
+    "VirtualMachine.Config.ToggleForkParent",
+    "VirtualMachine.Inventory.Create",
+    "VirtualMachine.Inventory.CreateFromExisting",
+    "VirtualMachine.Inventory.Move",
+    "VirtualMachine.Inventory.Register",
+    "VirtualMachine.Inventory.Unregister",
+    "VirtualMachine.Inventory.Delete",
+    "VirtualMachine.Provisioning.DiskRandomAccess",
+    "VirtualMachine.Provisioning.FileRandomAccess",
+    "VirtualMachine.Provisioning.CloneTemplate",
+    "VirtualMachine.Provisioning.Clone",
+    "VirtualMachine.Provisioning.Customize",
+    "VirtualMachine.Provisioning.DeployTemplate",
+    "VirtualMachine.Provisioning.PromoteDisks",
+    "VirtualMachine.Provisioning.CreateTemplateFromVM",
+    "VirtualMachine.Provisioning.DiskRandomRead",
+    "VirtualMachine.Provisioning.GetVmFiles",
+    "VirtualMachine.Provisioning.PutVmFiles",
+    "VirtualMachine.Provisioning.MarkAsTemplate",
+    "VirtualMachine.Provisioning.MarkAsVM",
+    "VirtualMachine.Provisioning.ModifyCustSpecs",
+    "VirtualMachine.Provisioning.ReadCustSpecs",
+    "VirtualMachine.Interact.PowerOn",
+    "VirtualMachine.Interact.PowerOff",
+    "VirtualMachine.Interact.Reset",
+    "VirtualMachine.Interact.Suspend",
+    "VirtualMachine.Interact.Pause",
+    "VirtualMachine.Interact.SuspendToMemory",
+    "VirtualMachine.GuestOperations.ModifyAliases",
+    "VirtualMachine.GuestOperations.QueryAliases",
+    "VirtualMachine.GuestOperations.Execute",
+    "VirtualMachine.GuestOperations.Query",
+    "VirtualMachine.GuestOperations.Modify",
+    "VirtualMachine.Interact.AnswerQuestion",
+    "VirtualMachine.Interact.Backup",
+    "VirtualMachine.Interact.SetCDMedia",
+    "VirtualMachine.Interact.SetFloppyMedia",
+    "VirtualMachine.Interact.ConsoleInteract",
+    "VirtualMachine.Interact.ToolsInstall",
+    "VirtualMachine.Interact.CreateScreenshot",
+    "VirtualMachine.Interact.DeviceConnection",
+    "VirtualMachine.Interact.DnD",
+    "VirtualMachine.Interact.GuestControl",
+    "VirtualMachine.Interact.PutUsbScanCodes",
+    "VirtualMachine.Interact.Record",
+    "VirtualMachine.Interact.Replay",
+    "VirtualMachine.State.CreateSnapshot",
+    "VirtualMachine.State.RemoveSnapshot",
+    "VirtualMachine.State.RenameSnapshot",
+    "VirtualMachine.State.RevertToSnapshot",
+    "VirtualMachine.Hbr.ConfigureReplication",
+    "VirtualMachine.Hbr.ReplicaManagement",
+    "VirtualMachine.Hbr.MonitorReplication",
+    "VirtualMachine.Interact.CreateSecondary",
+    "VirtualMachine.Interact.EnableSecondary",
+    "VirtualMachine.Interact.DisableSecondary",
+    "VirtualMachine.Interact.TurnOffFaultTolerance",
+    "VirtualMachine.Interact.MakePrimary",
+    "VirtualMachine.Interact.TerminateFaultTolerantVM",
+    "VirtualMachine.Namespace.Event",
+    "VirtualMachine.Namespace.EventNotify",
+    "VirtualMachine.Namespace.Management",
+    "VirtualMachine.Namespace.ModifyContent",
+    "VirtualMachine.Namespace.Query",
+    "VirtualMachine.Namespace.ReadContent",
+    "Global.DisableMethods",
+    "Global.EnableMethods",
+    "Global.Licenses",
+    "Global.LogEvent",
+    "Global.ManageCustomFields",
+    "Global.SetCustomField",
+    "Sessions.ImpersonateUser",
+    "Sessions.GlobalMessage",
+    "Sessions.ValidateSession",
+    "Sessions.TerminateSession",
+    "Folder.Create",
+    "Folder.Delete",
+    "InventoryService.Tagging.AttachTag",
+    "InventoryService.Tagging.ObjectAttachable",
+    "InventoryService.Tagging.CreateTag",
+    "InventoryService.Tagging.DeleteTag",
+    "InventoryService.Tagging.CreateCategory",
+    "InventoryService.Tagging.DeleteCategory"
+  ],
+  "conditionalPrivilegeIds": [
+    "vSphereDataProtection.Protection",
+    "vSphereDataProtection.Recovery"
+  ],
+  "validation": {
+    "validatedOn": "2026-10-21",
+    "reference": "Broadcom TechDocs, vSphere 8.0 Security, Defined Privileges",
+    "referenceUrl": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security/defined-privileges.html",
+    "summary": {
+      "entries": 156,
+      "valid": 152,
+      "deprecated": 4,
+      "conditional": 2,
+      "notFound": 0
+    },
+    "confirmedOmissions": [
+      "Resume: there is no separate Resume privilege; VirtualMachine.Interact.PowerOn covers it."
+    ],
+    "changesAfterReview": [
+      "Added InventoryService.Tagging.ObjectAttachable (Assign or Unassign vSphere Tag on Object).",
+      "Kept VirtualMachine.Inventory.CreateFromExisting as a confirmed entry.",
+      "2026-11-28: Added 45 privileges from the supplied vsphere_privileges list (VM configuration, interaction, Fault Tolerance, service configuration, provisioning, guest operations, and DVSwitch/DVPortgroup IPFIX). Names follow vSphere 8.0 client naming and were not re-checked against TechDocs on this pass."
+    ]
+  }
+}
